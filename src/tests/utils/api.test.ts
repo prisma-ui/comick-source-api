@@ -19,21 +19,20 @@ describe("Hono API Routes", () => {
     expect(res.headers.get("access-control-allow-methods")).toContain("POST");
   });
 
-  it("GET /api/sources returns all registered sources", async () => {
+  it("GET /api/sources returns all registered active sources", async () => {
     const res = await app.request("/api/sources");
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(Array.isArray(body.sources)).toBe(true);
-    expect(body.sources.length).toBeGreaterThan(80);
+    expect(body.sources.length).toBe(61);
   });
 
-  it("GET /api/frontpage returns frontpage sources", async () => {
+  it("GET /api/frontpage returns frontpage metadata", async () => {
     const res = await app.request("/api/frontpage");
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(Array.isArray(body.sources)).toBe(true);
     expect(Array.isArray(body.sourceIds)).toBe(true);
-    expect(body.sourceIds).toContain("comix");
   });
 
   it("POST /api/search validates missing query and invalid source", async () => {

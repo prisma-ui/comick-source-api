@@ -1,199 +1,129 @@
 import { BaseScraper } from "./base";
-import { MangaParkScraper } from "./mangapark";
-import { AtsuMoeScraper } from "./atsumoe";
-import { LikeMangaScraper } from "./likemanga";
-import { ManhuausScraper } from "./manhuaus";
-import { MangaReadScraper } from "./mangaread";
-import { MgekoScraper } from "./mgeko";
-import { NovelCoolScraper } from "./novelcool";
+import { AsmotoonScraper } from "./asmotoon";
 import { AsuraScanScraper } from "./asurascan";
-import { WeebCentralScraper } from "./weebcentral";
-import { FlameComicsScraper } from "./flamecomics";
-import { BatoScraper } from "./bato";
-import { MangaloomScraper } from "./mangaloom";
-import { MangayyScraper } from "./mangayy";
-import { TopManhuaScraper } from "./topmanhua";
-import { LagoonScansScraper } from "./lagoonscans";
-import { StonescapeScraper } from "./stonescape";
-import { RizzFablesScraper } from "./rizzfables";
-import { FalconscansScraper } from "./falconscans";
-import { ComixScraper } from "./comix";
+import { AthreaScansScraper } from "./athreascans";
+import { BaeToonScraper } from "./baetoon";
+import { DankeScraper } from "./danke";
 import { DemonicscansScraper } from "./demonicscans";
 import { DivaScansScraper } from "./divascans";
-import { EvaScansScraper } from "./evascans";
-import { RavenScansScraper } from "./ravenscans";
-import { RdscansScraper } from "./rdscans";
-import { RitharscansScraper } from "./ritharscans";
-import { RokariComicsScraper } from "./rokaricomics";
-import { MangataroScraper } from "./mangataro";
-import { KaliScanScraper } from "./kaliscan";
-import { MangagoScraper } from "./mangago";
-import { PhiliascansScraper } from "./philiascans";
-import { ProjectSukiScraper } from "./projectsuki";
-import { WeebdexScraper } from "./weebdex";
-import { QiScansScraper } from "./qiscans";
-import { ThunderscansScraper } from "./thunderscans";
-import { UtoonScraper } from "./utoon";
-import { VortexScansScraper } from "./vortexscans";
-import { ArvenComicsScraper } from "./arvencomics";
-import { AryaScansScraper } from "./arya-scans";
-import { LuaComicScraper } from "./luacomic";
-import { VioletscansScraper } from "./violetscans";
-import { WitchscansScraper } from "./witchscans";
+import { DrakeScansScraper } from "./drakescans";
+import { DynastyScansScraper } from "./dynastyscans";
 import { ElfToonScraper } from "./elftoon";
-import { WritersScansScraper } from "./writerscans";
-import { MadaraScansScraper } from "./madarascans";
-import { ManhuaPlusScraper } from "./manhuaplus";
-import { SilentQuillScraper } from "./silentquill";
-import { TempleToonsScraper } from "./templetoons";
-import { AsmotoonScraper } from "./asmotoon";
-import { SpiderScansScraper } from "./spiderscans";
+import { EvaScansScraper } from "./evascans";
+import { FlameComicsScraper } from "./flamecomics";
 import { GDScansScraper } from "./gdscans";
-import { GreedScansScraper } from "./greedscans";
+import { HachirumiScraper } from "./hachirumi";
+import { HiveToonScraper } from "./hivetoons";
 import { KappaBeastScraper } from "./kappabeast";
-import { MagusToonScraper } from "./magustoon";
-import { FirescansScraper } from "./firescans";
-import { YakshascansScraper } from "./yakshascans";
-import { YakshacomicsScraper } from "./yakshacomics";
-import { MangasushiScraper } from "./mangasushi";
+import { KaynScansScraper } from "./kaynscans";
 import { KsgroupscansScraper } from "./ksgroupscans";
 import { KuramangaScraper } from "./kuramanga";
+import { LagoonScansScraper } from "./lagoonscans";
 import { LHTranslationScraper } from "./lhtranslation";
-import { KenscansScraper } from "./kenscans";
-import { MangaKatanaScraper } from "./mangakatana";
-import { MangaCloudScraper } from "./mangacloud";
-import { MistScansScraper } from "./mistscans";
-import { RageScansScraper } from "./ragescans";
-import { AthreaScansScraper } from "./athreascans";
-import { HadesScansScraper } from "./hadesscans";
-import { ScytheScansScraper } from "./scythescans";
-import { WebtoonScraper } from "./webtoon";
-import { MangaDexScraper } from "./mangadex";
-import { DynastyScansScraper } from "./dynastyscans";
-import { MangaballScraper } from "./mangaball";
-import { SwarmScraper } from "./swarm";
-import { HiveToonScraper } from "./hivetoons";
-import { MKissaScraper } from "./mkissa";
-import { ChikariScraper } from "./chikari";
-import { WebtoonClubScraper } from "./webtoonclub";
-import { BaeToonScraper } from "./baetoon";
-import { NyxScansScraper } from "./nyxscans";
-import { MangaKScraper } from "./mangak";
-import { XComicScraper } from "./xcomic";
-import { ReiMangaScraper } from "./reimanga";
-import { HachirumiScraper } from "./hachirumi";
-import { DankeScraper } from "./danke";
-import { TCBScansScraper } from "./tcbscans";
-import { KaynScansScraper } from "./kaynscans";
-import { DrakeScansScraper } from "./drakescans";
-import { ValirScansScraper } from "./valirscans";
-import { GenzToonsScraper } from "./genztoons";
-import { OrionScansScraper } from "./orionscans";
-import { SanaScansScraper } from "./sanascans";
-import { KeroScansScraper } from "./keroscans";
-import { RoliaScanScraper } from "./roliascan";
-import { RinkoComicsScraper } from "./rinkocomics";
 import { LuminareScraper } from "./luminare";
+import { MadaraScansScraper } from "./madarascans";
+import { MangaDexScraper } from "./mangadex";
+import { MangagoScraper } from "./mangago";
+import { MangaKScraper } from "./mangak";
+import { MangaKatanaScraper } from "./mangakatana";
+import { MangaReadScraper } from "./mangaread";
+import { MangasushiScraper } from "./mangasushi";
+import { MangataroScraper } from "./mangataro";
+import { ManhuaPlusScraper } from "./manhuaplus";
+import { ManhuausScraper } from "./manhuaus";
+import { MgekoScraper } from "./mgeko";
+import { MKissaScraper } from "./mkissa";
+import { NyxScansScraper } from "./nyxscans";
+import { OrionScansScraper } from "./orionscans";
+import { PhiliascansScraper } from "./philiascans";
+import { ProjectSukiScraper } from "./projectsuki";
+import { QiScansScraper } from "./qiscans";
+import { RdscansScraper } from "./rdscans";
+import { ReiMangaScraper } from "./reimanga";
+import { RinkoComicsScraper } from "./rinkocomics";
+import { RitharscansScraper } from "./ritharscans";
+import { RokariComicsScraper } from "./rokaricomics";
+import { RoliaScanScraper } from "./roliascan";
+import { SanaScansScraper } from "./sanascans";
+import { ScytheScansScraper } from "./scythescans";
 import { SirenScansScraper } from "./sirenscans";
+import { SpiderScansScraper } from "./spiderscans";
+import { StonescapeScraper } from "./stonescape";
+import { SwarmScraper } from "./swarm";
+import { TCBScansScraper } from "./tcbscans";
+import { ThunderscansScraper } from "./thunderscans";
+import { TopManhuaScraper } from "./topmanhua";
+import { ValirScansScraper } from "./valirscans";
+import { VioletscansScraper } from "./violetscans";
+import { WebtoonScraper } from "./webtoon";
+import { WeebCentralScraper } from "./weebcentral";
+import { WritersScansScraper } from "./writerscans";
+import { XComicScraper } from "./xcomic";
+import { YakshacomicsScraper } from "./yakshacomics";
 import { SourceInfo } from "@/types";
 
 const scrapers: BaseScraper[] = [
-  new MangaParkScraper(),
-  new AtsuMoeScraper(),
-  new LikeMangaScraper(),
-  new ManhuausScraper(),
-  new MangaReadScraper(),
-  new MgekoScraper(),
-  new NovelCoolScraper(),
-  new AsuraScanScraper(),
-  new WeebCentralScraper(),
-  new FlameComicsScraper(),
-  new BatoScraper(),
-  new MangaloomScraper(),
-  new MangayyScraper(),
-  new TopManhuaScraper(),
-  new LagoonScansScraper(),
-  new StonescapeScraper(),
-  new RizzFablesScraper(),
-  new FalconscansScraper(),
-  new ComixScraper(),
-  new DemonicscansScraper(),
-  new RavenScansScraper(),
-  new RdscansScraper(),
-  new RitharscansScraper(),
-  new RokariComicsScraper(),
-  new MangataroScraper(),
-  new KaliScanScraper(),
-  new MangagoScraper(),
-  new PhiliascansScraper(),
-  new ProjectSukiScraper(),
-  new WeebdexScraper(),
-  new QiScansScraper(),
-  new ThunderscansScraper(),
-  new UtoonScraper(),
-  new VortexScansScraper(),
-  new ArvenComicsScraper(),
-  new AryaScansScraper(),
-  new LuaComicScraper(),
-  new VioletscansScraper(),
-  new WitchscansScraper(),
-  new ElfToonScraper(),
-  new WritersScansScraper(),
-  new MadaraScansScraper(),
-  new ManhuaPlusScraper(),
-  new SilentQuillScraper(),
-  new TempleToonsScraper(),
   new AsmotoonScraper(),
-  new SpiderScansScraper(),
+  new AsuraScanScraper(),
+  new AthreaScansScraper(),
+  new BaeToonScraper(),
+  new DankeScraper(),
+  new DemonicscansScraper(),
+  new DivaScansScraper(),
+  new DrakeScansScraper(),
+  new DynastyScansScraper(),
+  new ElfToonScraper(),
+  new EvaScansScraper(),
+  new FlameComicsScraper(),
   new GDScansScraper(),
-  new GreedScansScraper(),
+  new HachirumiScraper(),
+  new HiveToonScraper(),
   new KappaBeastScraper(),
-  new MagusToonScraper(),
-  new FirescansScraper(),
-  new YakshascansScraper(),
-  new YakshacomicsScraper(),
-  new MangasushiScraper(),
+  new KaynScansScraper(),
   new KsgroupscansScraper(),
   new KuramangaScraper(),
+  new LagoonScansScraper(),
   new LHTranslationScraper(),
-  new KenscansScraper(),
-  new MangaKatanaScraper(),
-  new MangaCloudScraper(),
-  new MistScansScraper(),
-  new RageScansScraper(),
-  new AthreaScansScraper(),
-  new DivaScansScraper(),
-  new EvaScansScraper(),
-  new HadesScansScraper(),
-  new ScytheScansScraper(),
-  new WebtoonScraper(),
-  new MangaDexScraper(),
-  new DynastyScansScraper(),
-  new MangaballScraper(),
-  new SwarmScraper(),
-  new HiveToonScraper(),
-  new MKissaScraper(),
-  new ChikariScraper(),
-  new WebtoonClubScraper(),
-  new BaeToonScraper(),
-  new NyxScansScraper(),
-  new MangaKScraper(),
-  new XComicScraper(),
-  new ReiMangaScraper(),
-  new HachirumiScraper(),
-  new DankeScraper(),
-  new TCBScansScraper(),
-  new KaynScansScraper(),
-  new DrakeScansScraper(),
-  new ValirScansScraper(),
-  new GenzToonsScraper(),
-  new OrionScansScraper(),
-  new SanaScansScraper(),
-  new KeroScansScraper(),
-  new RoliaScanScraper(),
-  new RinkoComicsScraper(),
   new LuminareScraper(),
+  new MadaraScansScraper(),
+  new MangaDexScraper(),
+  new MangagoScraper(),
+  new MangaKScraper(),
+  new MangaKatanaScraper(),
+  new MangaReadScraper(),
+  new MangasushiScraper(),
+  new MangataroScraper(),
+  new ManhuaPlusScraper(),
+  new ManhuausScraper(),
+  new MgekoScraper(),
+  new MKissaScraper(),
+  new NyxScansScraper(),
+  new OrionScansScraper(),
+  new PhiliascansScraper(),
+  new ProjectSukiScraper(),
+  new QiScansScraper(),
+  new RdscansScraper(),
+  new ReiMangaScraper(),
+  new RinkoComicsScraper(),
+  new RitharscansScraper(),
+  new RokariComicsScraper(),
+  new RoliaScanScraper(),
+  new SanaScansScraper(),
+  new ScytheScansScraper(),
   new SirenScansScraper(),
+  new SpiderScansScraper(),
+  new StonescapeScraper(),
+  new SwarmScraper(),
+  new TCBScansScraper(),
+  new ThunderscansScraper(),
+  new TopManhuaScraper(),
+  new ValirScansScraper(),
+  new VioletscansScraper(),
+  new WebtoonScraper(),
+  new WeebCentralScraper(),
+  new WritersScansScraper(),
+  new XComicScraper(),
+  new YakshacomicsScraper(),
 ];
 
 export function getScraper(url: string): BaseScraper | null {
@@ -231,100 +161,65 @@ export function getAllSourceInfo(): SourceInfo[] {
 
 export {
   BaseScraper,
-  MangaParkScraper,
-  AtsuMoeScraper,
-  LikeMangaScraper,
-  ManhuausScraper,
-  MangaReadScraper,
-  MgekoScraper,
-  NovelCoolScraper,
-  AsuraScanScraper,
-  WeebCentralScraper,
-  FlameComicsScraper,
-  BatoScraper,
-  MangaloomScraper,
-  MangayyScraper,
-  TopManhuaScraper,
-  LagoonScansScraper,
-  StonescapeScraper,
-  RizzFablesScraper,
-  FalconscansScraper,
-  ComixScraper,
-  DemonicscansScraper,
-  RavenScansScraper,
-  RdscansScraper,
-  RitharscansScraper,
-  RokariComicsScraper,
-  MangataroScraper,
-  KaliScanScraper,
-  MangagoScraper,
-  PhiliascansScraper,
-  ProjectSukiScraper,
-  WeebdexScraper,
-  QiScansScraper,
-  ThunderscansScraper,
-  UtoonScraper,
-  VortexScansScraper,
-  ArvenComicsScraper,
-  AryaScansScraper,
-  LuaComicScraper,
-  VioletscansScraper,
-  WitchscansScraper,
-  ElfToonScraper,
-  WritersScansScraper,
-  MadaraScansScraper,
-  ManhuaPlusScraper,
-  SilentQuillScraper,
-  TempleToonsScraper,
   AsmotoonScraper,
-  SpiderScansScraper,
+  AsuraScanScraper,
+  AthreaScansScraper,
+  BaeToonScraper,
+  DankeScraper,
+  DemonicscansScraper,
+  DivaScansScraper,
+  DrakeScansScraper,
+  DynastyScansScraper,
+  ElfToonScraper,
+  EvaScansScraper,
+  FlameComicsScraper,
   GDScansScraper,
-  GreedScansScraper,
+  HachirumiScraper,
+  HiveToonScraper,
   KappaBeastScraper,
-  MagusToonScraper,
-  FirescansScraper,
-  YakshascansScraper,
-  YakshacomicsScraper,
-  MangasushiScraper,
+  KaynScansScraper,
   KsgroupscansScraper,
   KuramangaScraper,
+  LagoonScansScraper,
   LHTranslationScraper,
-  KenscansScraper,
-  MangaKatanaScraper,
-  MangaCloudScraper,
-  MistScansScraper,
-  RageScansScraper,
-  AthreaScansScraper,
-  DivaScansScraper,
-  EvaScansScraper,
-  HadesScansScraper,
-  ScytheScansScraper,
-  WebtoonScraper,
-  MangaDexScraper,
-  DynastyScansScraper,
-  MangaballScraper,
-  SwarmScraper,
-  HiveToonScraper,
-  MKissaScraper,
-  ChikariScraper,
-  WebtoonClubScraper,
-  BaeToonScraper,
-  NyxScansScraper,
-  MangaKScraper,
-  XComicScraper,
-  ReiMangaScraper,
-  HachirumiScraper,
-  DankeScraper,
-  TCBScansScraper,
-  KaynScansScraper,
-  DrakeScansScraper,
-  ValirScansScraper,
-  GenzToonsScraper,
-  OrionScansScraper,
-  SanaScansScraper,
-  KeroScansScraper,
-  RoliaScanScraper,
-  RinkoComicsScraper,
   LuminareScraper,
+  MadaraScansScraper,
+  MangaDexScraper,
+  MangagoScraper,
+  MangaKScraper,
+  MangaKatanaScraper,
+  MangaReadScraper,
+  MangasushiScraper,
+  MangataroScraper,
+  ManhuaPlusScraper,
+  ManhuausScraper,
+  MgekoScraper,
+  MKissaScraper,
+  NyxScansScraper,
+  OrionScansScraper,
+  PhiliascansScraper,
+  ProjectSukiScraper,
+  QiScansScraper,
+  RdscansScraper,
+  ReiMangaScraper,
+  RinkoComicsScraper,
+  RitharscansScraper,
+  RokariComicsScraper,
+  RoliaScanScraper,
+  SanaScansScraper,
+  ScytheScansScraper,
   SirenScansScraper,
+  SpiderScansScraper,
+  StonescapeScraper,
+  SwarmScraper,
+  TCBScansScraper,
+  ThunderscansScraper,
+  TopManhuaScraper,
+  ValirScansScraper,
+  VioletscansScraper,
+  WebtoonScraper,
+  WeebCentralScraper,
+  WritersScansScraper,
+  XComicScraper,
+  YakshacomicsScraper,
 };

@@ -4,7 +4,7 @@ export const openApiSpec = {
     title: "Comick Source API",
     version: "1.0.0",
     description:
-      "Lightweight, high-performance REST API (Hono) for scraping manga & comic metadata across 90+ sources. Runs on both VPS (Node.js/Docker/PM2) and Cloudflare Workers.",
+      "Lightweight, high-performance REST API (Hono) for scraping manga & comic metadata across 61 verified active sources. Runs on both VPS (Node.js/Docker/PM2) and Cloudflare Workers.",
   },
   paths: {
     "/api/ping": {

@@ -1,15 +1,12 @@
 import { FrontpageInfo } from "@/types";
 import { BaseFrontpage } from "./base";
-import { ComixFrontpage } from "./comix";
 
-const frontpages: BaseFrontpage[] = [
-  new ComixFrontpage(),
-];
+const frontpages: BaseFrontpage[] = [];
 
 export function getFrontpage(sourceId: string): BaseFrontpage | null {
   return (
     frontpages.find(
-      (fp) => fp.getSourceId().toLowerCase() === sourceId.toLowerCase()
+      (fp) => fp.getSourceId().toLowerCase() === sourceId.toLowerCase(),
     ) || null
   );
 }
@@ -27,4 +24,3 @@ export function getFrontpageSourceIds(): string[] {
 }
 
 export { BaseFrontpage } from "./base";
-export { ComixFrontpage } from "./comix";
