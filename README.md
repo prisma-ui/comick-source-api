@@ -148,88 +148,200 @@ Server berjalan di `http://localhost:3000`, dokumentasi interaktif tersedia di `
 
 ---
 
-## Deploy ke VPS
+## Deploy ke VPS (Ubuntu / Debian)
+
+> Panduan super lengkap termasuk setup firewall UFW, troubleshooting, dan custom domain juga tersedia di [DEPLOY.md](DEPLOY.md).
+
+### Langkah 0 — Persiapan Awal VPS
+
+```bash
+ssh user@IP_VPS_ANDA
+sudo apt update && sudo apt install -y git curl ca-certificates
+```
+
+---
 
 ### Opsi 1: Docker Compose (Direkomendasikan)
-Image produksi berbasis `node:22-alpine` dan hanya menyalin 1 file `server.mjs` (tanpa `node_modules`).
 
+Image produksi berbasis `node:22-alpine` dan hanya menyalin **1 file** `server.mjs` (~1.6 MB, tanpa `node_modules`).
+
+**1. Install Docker & Docker Compose** *(lewati jika sudah terpasang)*:
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker "$USER"
+newgrp docker
+```
+
+**2. Clone repo & buat file `.env`:**
 ```bash
 git clone https://github.com/prisma-ui/comick-source-api.git
 cd comick-source-api
 cp .env.example .env
+# (Opsional) edit PORT atau CORS_ORIGIN:
+nano .env
+```
+
+**3. Build & jalankan container:**
+```bash
+docker compose up -d --build
+# Atau pakai skrip otomatis:
+# ./deploy/vps/deploy.sh --docker
+```
+
+**4. Verifikasi & monitoring:**
+```bash
+docker compose ps
+docker compose logs -f
+curl http://127.0.0.1:3000/api/ping
+```
+
+**5. Update ke versi terbaru nanti:**
+```bash
+git pull origin main
 docker compose up -d --build
 ```
-Atau cukup jalankan skrip otomatis:
+
+---
+
+### Opsi 2: Node.js + PM2 (Tanpa Docker — Paling Hemat RAM ~55 MB)
+
+**1. Install Node.js 22 LTS & PM2:**
 ```bash
-./deploy/vps/deploy.sh --docker
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+sudo npm install -g pm2
 ```
 
-### Opsi 2: Node.js + PM2 (Tanpa Docker)
-Pastikan Node.js 20+ dan PM2 (`npm i -g pm2`) sudah terpasang:
+**2. Clone, install dependency & build:**
 ```bash
-./deploy/vps/deploy.sh --pm2
-```
-Atau manual:
-```bash
+git clone https://github.com/prisma-ui/comick-source-api.git
+cd comick-source-api
 npm ci
 npm run build
+```
+
+**3. Jalankan dengan PM2 & aktifkan auto-start saat reboot:**
+```bash
 pm2 start ecosystem.config.cjs
+# Untuk VPS multi-core (cluster mode):
+# PM2_INSTANCES=2 pm2 start ecosystem.config.cjs
+
 pm2 save
 pm2 startup
+# Jalankan perintah `sudo ...` yang muncul di output `pm2 startup`
 ```
-*(Untuk VPS multi-core, aktifkan cluster mode dengan `PM2_INSTANCES=2 pm2 start ecosystem.config.cjs`.)*
 
-### Opsi 3: systemd Service (Ubuntu / Debian)
+**4. Cek log & update tanpa downtime:**
 ```bash
-sudo mkdir -p /opt/comick-source-api
-sudo cp -r . /opt/comick-source-api
-cd /opt/comick-source-api
-npm ci && npm run build
+pm2 status
+pm2 logs comick-source-api
 
+# Update ke versi terbaru:
+git pull origin main && npm ci && npm run build && pm2 reload ecosystem.config.cjs --update-env
+```
+
+---
+
+### Opsi 3: systemd Service (Tanpa Docker & Tanpa PM2)
+
+```bash
+# 1. Install Node.js 22 (jika belum ada)
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# 2. Clone & build di /opt/comick-source-api
+sudo git clone https://github.com/prisma-ui/comick-source-api.git /opt/comick-source-api
+cd /opt/comick-source-api
+sudo npm ci && sudo npm run build
+sudo chown -R www-data:www-data /opt/comick-source-api
+
+# 3. Pasang & jalankan service
 sudo cp deploy/vps/comick-source-api.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now comick-source-api
 sudo systemctl status comick-source-api
+
+# Lihat log real-time:
+sudo journalctl -u comick-source-api -f
 ```
 
-### Reverse Proxy Nginx + HTTPS (Certbot)
-Konfigurasi di `deploy/vps/nginx.conf` sudah menonaktifkan buffering (`proxy_buffering off`) dan mengatur timeout `120s` agar streaming NDJSON berjalan lancar:
+---
+
+### Pasang Domain + Nginx Reverse Proxy + SSL HTTPS Gratis (Certbot)
+
+1. Arahkan **A Record** DNS domain Anda (contoh: `api.domainanda.com`) ke **IP publik VPS**.
+2. Install Nginx & salin template konfigurasi *(sudah dilengkapi `proxy_buffering off` dan timeout `120s` untuk streaming NDJSON)*:
 ```bash
+sudo apt install -y nginx
 sudo cp deploy/vps/nginx.conf /etc/nginx/sites-available/comick-source-api
-# Edit server_name sesuai domain Anda
-sudo ln -s /etc/nginx/sites-available/comick-source-api /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
 
-# Pasang SSL gratis
-sudo certbot --nginx -d api.example.com
+# Ganti `api.example.com` dengan domain Anda
+sudo nano /etc/nginx/sites-available/comick-source-api
+
+sudo ln -sf /etc/nginx/sites-available/comick-source-api /etc/nginx/sites-enabled/
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
 ```
+3. Pasang SSL HTTPS gratis dengan Certbot:
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d api.domainanda.com
+sudo certbot renew --dry-run
+```
+4. Verifikasi: `curl https://api.domainanda.com/api/ping` dan buka `https://api.domainanda.com/docs`.
 
 ---
 
 ## Deploy ke Cloudflare Workers
 
-### Via Wrangler CLI
+Berjalan native di Cloudflare Workers (`src/worker.ts` + `wrangler.jsonc`) tanpa OpenNext, dengan ukuran bundle **~224 KB gzipped**.
+
+### Opsi 1: Via Wrangler CLI
+
+**1. Clone & install dependencies (Node.js >= 20):**
 ```bash
+git clone https://github.com/prisma-ui/comick-source-api.git
+cd comick-source-api
 npm install
-npx wrangler login
-
-# Preview lokal di runtime workerd
-npm run cf:dev
-
-# Deploy ke Cloudflare Workers
-npm run cf:deploy
 ```
 
-### Via Cloudflare Dashboard (Git Integration)
-1. Buka **Cloudflare Dashboard → Workers & Pages → Create → Workers → Connect to Git**.
-2. Pilih repositori ini dengan pengaturan:
-   - **Build command:** *(kosongkan atau `npm run typecheck`)*
-   - **Deploy command:** `npx wrangler deploy`
-3. *(Opsional)* Tambahkan environment variable `CORS_ORIGIN`.
+**2. Login ke akun Cloudflare:**
+```bash
+npx wrangler login
+```
+*(Untuk terminal VPS/headless tanpa browser: buat API Token di Cloudflare Dashboard → **My Profile → API Tokens** dengan template **Edit Cloudflare Workers**, lalu jalankan `export CLOUDFLARE_API_TOKEN="token-anda"`.)*
 
-> **Catatan Limit Cloudflare Workers:**
-> - **Bundle size:** jauh di bawah batas 3 MiB paket Free maupun 10 MiB paket Paid.
-> - **Subrequest limit:** Paket **Free** membatasi maksimal **50 outbound fetch per request** (paket **Paid**: 10.000; **VPS**: tanpa batas). Endpoint single-source (`/api/sources`, `/api/ping`, `/api/chapters`, `/api/frontpage`, `/api/proxy/html`, dan `/api/search` untuk 1 source) berjalan lancar di paket Free. Untuk `/api/search` dengan `"source": "all"` atau `/api/health` penuh, gunakan **VPS** atau **Workers Paid**.
+**3. Preview lokal & deploy live:**
+```bash
+# Preview lokal di runtime workerd (http://127.0.0.1:8787)
+npm run cf:dev
+
+# Deploy live ke Cloudflare Workers
+npm run cf:deploy
+
+# Pantau log live
+npx wrangler tail
+```
+
+### Opsi 2: Auto-Deploy via Cloudflare Dashboard (GitHub)
+
+1. Buka **Cloudflare Dashboard → Workers & Pages → Create → Workers → Connect to Git**.
+2. Pilih repositori **`prisma-ui/comick-source-api`**.
+3. Isi pengaturan berikut:
+   - **Production branch:** `main`
+   - **Build command:** `npm run typecheck` *(atau kosongkan)*
+   - **Deploy command:** `npx wrangler deploy`
+4. *(Opsional)* Tambahkan `CORS_ORIGIN` di **Variables and Secrets**, lalu klik **Save and Deploy**.
+5. Untuk memakai domain sendiri, buka tab **Settings → Domains & Routes → Add → Custom Domain**.
+
+### Perbandingan Cloudflare Free vs Paid vs VPS
+
+| Aspek | Cloudflare Free | Cloudflare Paid ($5/bln) | VPS (Docker / PM2) |
+| --- | --- | --- | --- |
+| **Bundle size** | Max 3 MiB *(pakai ~0.22 MiB)* | Max 10 MiB *(pakai ~0.22 MiB)* | Tanpa batas |
+| **Outbound fetch / request** | **Max 50 subrequest** | **10.000 subrequest** | **Tanpa batas** |
+| **Single-source API** (`/sources`, `/chapters`, `/search` 1 source) | Lancar | Lancar | Lancar |
+| **Multi-source API** (`/search` `"source": "all"` & `/health`) | Bisa kena batas 50 subrequest | Lancar | **Terbaik** |
 
 ---
 
