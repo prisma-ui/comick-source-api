@@ -1,0 +1,22 @@
+[Unit]
+Description=Comick Source API (Hono)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/comick-source-api
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+Environment=CORS_ORIGIN=*
+ExecStart=/usr/bin/node /opt/comick-source-api/dist/server.mjs
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=comick-source-api
+
+[Install]
+WantedBy=multi-user.target
